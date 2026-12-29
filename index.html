@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squeeze — Shrink Images, Keep the Quality</title><meta name="description" content="Batch-compress images right in your browser: WebP, JPEG or PNG, resize, live savings, a before/after compare slider and one-click ZIP export. Nothing is uploaded.">
+<meta property="og:title" content="Squeeze — by Ilyas Arete"><meta property="og:image" content="https://iliyasarete.github.io/Squeeze/assets/og-image.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://iliyasarete.github.io/Squeeze/assets/og-image.png">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='86'>📦</text></svg>"></head>
+<body>
+<header><div class="logo">📦 Squeeze</div><span class="badge">100% private · images never leave your device</span></header>
+<main>
+<section class="hero"><h1>Shrink images.<br><em>Keep the quality.</em></h1>
+<p>Drop your photos below — they are compressed entirely inside your browser. Compare before vs after with a slider, then download individually or all at once as a ZIP.</p></section>
+
+<section class="drops" id="dropZone" role="button" tabindex="0" aria-label="Add images">
+ <input type="file" id="fileInput" accept="image/*" multiple hidden>
+ <div class="drop-inner">
+  <div class="drop-ic">🖼️</div>
+  <div class="drop-txt"><b id="dropTitle">Drop images here</b><span id="dropSub">or click to browse — JPG · PNG · WebP · GIF · BMP · AVIF · or press Ctrl+V to paste</span></div>
+ </div>
+</section>
+
+<section class="controls card" id="controls" hidden>
+ <div class="ctrl-row">
+  <div class="ctrl-group"><label>Format</label><div class="seg" id="fmtSeg"><button data-fmt="webp" class="active" type="button">WebP</button><button data-fmt="jpeg" type="button">JPEG</button><button data-fmt="png" type="button">PNG</button></div></div>
+  <div class="ctrl-group grow"><label>Quality <b id="qVal">80%</b></label><input type="range" id="qRange" min="10" max="100" step="1" value="80"></div>
+  <div class="ctrl-group"><label>Max dimension</label><select id="maxDim"><option value="0">Original size</option><option value="2560">2560 px</option><option value="1920">1920 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select></div>
+ </div>
+ <div class="ctrl-row summary-row">
+  <div class="chips" id="summary"></div>
+  <div class="actions"><button id="zipBtn" class="btn primary" type="button">⬇ Download all (.zip)</button><button id="clearBtn" class="btn ghost" type="button">Clear all</button></div>
+ </div>
+ <p class="note">PNG is lossless (quality slider ignored) · Transparency is kept in WebP/PNG, filled white in JPEG · ZIP is built locally — no server.</p>
+</section>
+
+<section class="grid" id="grid" hidden></section>
+<p class="empty-hint" id="emptyHint">No images yet — drop a few above and watch them shrink.</p>
+</main>
+<footer>Made by <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">@iliyasarete</a> · MIT License · <a href="https://iliyasarete.github.io/" target="_blank" rel="noopener">more live projects</a></footer>
+
+<div class="modal" id="modal" hidden>
+ <div class="modal-card">
+  <div class="modal-head"><h3 id="mTitle">photo.jpg</h3><button id="mClose" class="icon-btn" aria-label="Close" type="button">✕</button></div>
+  <div class="cmp-stage" id="cmpStage">
+   <img id="cmpBottom" alt="Original image" draggable="false">
+   <div class="cmp-top" id="cmpTop"><img id="cmpTopImg" alt="Squeezed image" draggable="false"></div>
+   <div class="cmp-bar" id="cmpBar"><span>⇔</span></div>
+   <span class="cmp-label left" id="mNewLabel">Squeezed</span>
+   <span class="cmp-label right" id="mOrigLabel">Original</span>
+  </div>
+  <div class="modal-foot"><span id="mMeta"></span><button id="mDownload" class="btn primary" type="button">⬇ Download squeezed</button></div>
+ </div>
+</div>
+<script src="script.js"></script>
+</body></html>
